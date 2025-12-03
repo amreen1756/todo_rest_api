@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List REST API – Fakeha Amreen</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>To-Do List REST API</h1>
+    <p>Created by <strong>Fakeha Amreen</strong> | Using Node.js, Express, MongoDB, Postman</p>
+  </header>
+
+  <section>
+    <h2>📌 Overview</h2>
+    <p>
+      This REST API allows users to manage a To-Do List.  
+      It supports creating, reading, updating, and deleting tasks.  
+      MongoDB is used for storing data, and Postman is used for testing API endpoints.
+    </p>
+  </section>
+
+  <section>
+    <h2>🗂 Technologies Used</h2>
+    <ul>
+      <li>Node.js</li>
+      <li>Express.js</li>
+      <li>MongoDB (Mongoose)</li>
+      <li>REST Architecture</li>
+      <li>Postman</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>🧩 MongoDB Task Schema</h2>
+    <pre>
+{
+  "title": "String (required)",
+  "description": "String",
+  "completed": "Boolean (default: false)",
+  "createdAt": "Date",
+  "updatedAt": "Date"
+}
+    </pre>
+  </section>
+
+  <section>
+    <h2>🚀 Base URL</h2>
+    <pre>http://localhost:5000/api/tasks</pre>
+    <p>(This is used while testing in Postman)</p>
+  </section>
+
+  <section>
+    <h2>1️⃣ Create Task (POST)</h2>
+    <pre>
+POST /api/tasks
+Content-Type: application/json
+
+{
+  "title": "Finish Assignment",
+  "description": "Complete REST API project"
+}
+    </pre>
+
+    <h3>✔ Sample Response</h3>
+    <pre>
+201 Created
+
+{
+  "_id": "65d7c123ab12f3e89f12a98c",
+  "title": "Finish Assignment",
+  "description": "Complete REST API project",
+  "completed": false,
+  "createdAt": "2025-02-10T12:45:23.123Z"
+}
+    </pre>
+  </section>
+
+  <section>
+    <h2>2️⃣ Get All Tasks (GET)</h2>
+    <pre>
+GET /api/tasks
+    </pre>
+
+    <h3>✔ Sample Response</h3>
+    <pre>
+[
+  {
+    "_id": "65d7c123ab12f3e89f12a98c",
+    "title": "Finish Assignment",
+    "description": "Complete REST API project",
+    "completed": false
+  }
+]
+    </pre>
+  </section>
+
+  <section>
+    <h2>3️⃣ Update Task (PUT)</h2>
+    <pre>
+PUT /api/tasks/:id
+
+{
+  "title": "Finish REST API Project",
+  "description": "Updated description",
+  "completed": true
+}
+    </pre>
+
+    <h3>✔ Sample Response</h3>
+    <pre>
+{
+  "message": "Task updated successfully"
+}
+    </pre>
+  </section>
+
+  <section>
+    <h2>4️⃣ Delete Task (DELETE)</h2>
+    <pre>
+DELETE /api/tasks/:id
+    </pre>
+
+    <h3>✔ Sample Response</h3>
+    <pre>
+{
+  "message": "Task deleted successfully"
+}
+    </pre>
+  </section>
+
+  <section>
+    <h2>🧪 Postman Testing</h2>
+    <p>The API was tested using Postman using the following operations:</p>
+    <ul>
+      <li>POST → Add task</li>
+      <li>GET → Fetch all tasks</li>
+      <li>PUT → Update an existing task</li>
+      <li>DELETE → Remove a task</li>
+    </ul>
+    <p>You can attach screenshots in your college submission.</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Fakeha Amreen · To-Do REST API Project</p>
+  </footer>
+
+</body>
+</html>
